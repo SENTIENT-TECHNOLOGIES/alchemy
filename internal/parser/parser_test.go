@@ -2,12 +2,13 @@ package internal_test
 
 //
 import (
-	lexer "alchemy/internal/lexer"
-	parser "alchemy/internal/parser"
 	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
+
+	lexer "github.com/SOLUCIONESSYCOM/alchemy/internal/lexer"
+	parser "github.com/SOLUCIONESSYCOM/alchemy/internal/parser"
 )
 
 func TestOr(t *testing.T) {
@@ -104,7 +105,7 @@ func TestOrSpeed(t *testing.T) {
     parse := parser.Parse()
 
     j, _ := json.Marshal(parse)
-    
+
     fmt.Printf("%v",string(j))
 
 

@@ -1,10 +1,11 @@
 package internal
 
 import (
-	lexer "alchemy/internal/lexer"
 	"fmt"
 	"sort"
 	"strings"
+
+	lexer "github.com/SOLUCIONESSYCOM/alchemy/internal/lexer"
 )
 
 type Parser struct {

@@ -2,10 +2,11 @@ package internal_test
 
 //
 import (
-	lexer "alchemy/internal/lexer"
 	"fmt"
 	"testing"
 	"time"
+
+	lexer "github.com/SOLUCIONESSYCOM/alchemy/internal/lexer"
 )
 
 func TestLexer(t *testing.T) {
