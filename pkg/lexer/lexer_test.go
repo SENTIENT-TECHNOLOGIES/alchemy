@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	lexer "github.com/SOLUCIONESSYCOM/alchemy/internal/lexer"
+	internal "github.com/SOLUCIONESSYCOM/alchemy/pkg/lexer"
 )
 
 func TestLexer(t *testing.T) {
@@ -15,11 +15,11 @@ func TestLexer(t *testing.T) {
     // Using time.Since for simple measurement
     start := time.Now()
     
-    lex := lexer.New(input)
+    lex := internal.New(input)
     for {
         tok := lex.NextToken()
 		fmt.Printf("%v\n", tok)
-        if tok.Type == lexer.EOF {
+        if tok.Type == internal.EOF {
             break
         }
     }

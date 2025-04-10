@@ -1,4 +1,4 @@
-package internal_test
+package parser_test
 
 //
 import (
