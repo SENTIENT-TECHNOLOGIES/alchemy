@@ -3,8 +3,8 @@ package alchemy
 import (
 	"fmt"
 
-	lexer "github.com/SOLUCIONESSYCOM/alchemy/internal/lexer"
-	parser "github.com/SOLUCIONESSYCOM/alchemy/internal/parser"
+	lexer "github.com/SOLUCIONESSYCOM/alchemy/pkg/lexer"
+	parser "github.com/SOLUCIONESSYCOM/alchemy/pkg/parser"
 )
 
 
