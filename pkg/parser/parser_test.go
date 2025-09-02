@@ -12,7 +12,7 @@ import (
 )
 
 func TestOr(t *testing.T) {
-    input := "or(age:gte:18)"
+    input := "or(age:in:(18,17))"
     lex := lexer.New(input)
     parse := parser.NewParser(lex)
     result := parse.Parse()
