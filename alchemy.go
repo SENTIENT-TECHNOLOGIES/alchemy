@@ -3,20 +3,19 @@ package alchemy
 import (
 	"fmt"
 
-	lexer "github.com/SOLUCIONESSYCOM/alchemy/pkg/lexer"
-	parser "github.com/SOLUCIONESSYCOM/alchemy/pkg/parser"
+	lexer "github.com/SENTIENT-TECHNOLOGIES/alchemy/pkg/lexer"
+	parser "github.com/SENTIENT-TECHNOLOGIES/alchemy/pkg/parser"
 )
 
-
 func ParseExpression(input string) ([]parser.FilterExpression, error) {
-    l := lexer.New(input)
-    p := parser.NewParser(l)
-    
-    if len(p.Errors()) > 0 {
-        errorString := fmt.Sprintf("parsing errors: %v", p.Errors())
+	l := lexer.New(input)
+	p := parser.NewParser(l)
 
-        return nil, fmt.Errorf(errorString)
-    }
+	if len(p.Errors()) > 0 {
+		errorString := fmt.Sprintf("parsing errors: %v", p.Errors())
 
-    return p.Parse(), nil
+		return nil, fmt.Errorf(errorString)
+	}
+
+	return p.Parse(), nil
 }

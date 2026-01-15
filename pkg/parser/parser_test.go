@@ -12,106 +12,118 @@ import (
 )
 
 func TestOr(t *testing.T) {
-    input := "or(age:in:(18,17))"
-    lex := lexer.New(input)
-    parse := parser.NewParser(lex)
-    result := parse.Parse()
+	input := "or(age:in:(18,17))"
+	lex := lexer.New(input)
+	parse := parser.NewParser(lex)
+	result := parse.Parse()
 
-    if len(parse.Errors()) > 0 {
-        t.Errorf("Parsing errors: %v\n", parse.Errors())
-    }
-    
-    composite, ok := result[0].(*parser.CompositeExpression)
-    if !ok {
-        t.Errorf("Expected *parser.CompositeExpression, got %T", result[0])
-        return
-    }
+	if len(parse.Errors()) > 0 {
+		t.Errorf("Parsing errors: %v\n", parse.Errors())
+	}
 
-    if composite.Logical != lexer.OR.Value {
-        t.Errorf("Expected Logical 'or', got '%s'", composite.Logical)
-    }
+	composite, ok := result[0].(*parser.CompositeExpression)
+	if !ok {
+		t.Errorf("Expected *parser.CompositeExpression, got %T", result[0])
+		return
+	}
 
-    if len(composite.Expressions) != 1 {
-        t.Errorf("Expected 1 expression, got %d", len(composite.Expressions))
-    }
+	if composite.Logical != lexer.OR.Value {
+		t.Errorf("Expected Logical 'or', got '%s'", composite.Logical)
+	}
 
-    expression, ok := composite.Expressions[0].(*parser.Expression)
-    if !ok {
-        t.Errorf("Expected *parser.Expression, got %T", composite.Expressions[0])
-        return
-    }
+	if len(composite.Expressions) != 1 {
+		t.Errorf("Expected 1 expression, got %d", len(composite.Expressions))
+	}
 
-    if expression.Column != "age" {
-        t.Errorf("Expected Column 'age', got '%s'", expression.Column)
-    }
-    if expression.Operator != lexer.GTE.Value {
-        t.Errorf("Expected Operator 'gte', got '%s'", expression.Operator)
-    }
-    if expression.Value != "18" {
-        t.Errorf("Expected Value '18', got '%v'", expression.Value)
-    }
+	expression, ok := composite.Expressions[0].(*parser.Expression)
+	if !ok {
+		t.Errorf("Expected *parser.Expression, got %T", composite.Expressions[0])
+		return
+	}
+
+	if expression.Column != "age" {
+		t.Errorf("Expected Column 'age', got '%s'", expression.Column)
+	}
+	if expression.Operator != lexer.GTE.Value {
+		t.Errorf("Expected Operator 'gte', got '%s'", expression.Operator)
+	}
+	if expression.Value != "18" {
+		t.Errorf("Expected Value '18', got '%v'", expression.Value)
+	}
 }
 
 func TestAnd(t *testing.T) {
-    input := "and(age:gte:18)"
-    lex := lexer.New(input)
-    parse := parser.NewParser(lex)
-    result := parse.Parse()
+	input := "and(age:gte:18)"
+	lex := lexer.New(input)
+	parse := parser.NewParser(lex)
+	result := parse.Parse()
 
-    if len(parse.Errors()) > 0 {
-        t.Errorf("Parsing errors: %v\n", parse.Errors())
-    }
+	if len(parse.Errors()) > 0 {
+		t.Errorf("Parsing errors: %v\n", parse.Errors())
+	}
 
-    composite, ok := result[0].(*parser.CompositeExpression)
-    if !ok {
-        t.Errorf("Expected *parser.CompositeExpression, got %T", result[0])
-        return
-    }
+	composite, ok := result[0].(*parser.CompositeExpression)
+	if !ok {
+		t.Errorf("Expected *parser.CompositeExpression, got %T", result[0])
+		return
+	}
 
-    if composite.Logical != lexer.AND.Value {
-        t.Errorf("Expected Logical 'and', got '%s'", composite.Logical)
-    }
+	if composite.Logical != lexer.AND.Value {
+		t.Errorf("Expected Logical 'and', got '%s'", composite.Logical)
+	}
 
-    if len(composite.Expressions) != 1 {
-        t.Errorf("Expected 1 expression, got %d", len(composite.Expressions))
-    }
+	if len(composite.Expressions) != 1 {
+		t.Errorf("Expected 1 expression, got %d", len(composite.Expressions))
+	}
 
-    expression, ok := composite.Expressions[0].(*parser.Expression)
-    if !ok {
-        t.Errorf("Expected *parser.Expression, got %T", composite.Expressions[0])
-        return
-    }
+	expression, ok := composite.Expressions[0].(*parser.Expression)
+	if !ok {
+		t.Errorf("Expected *parser.Expression, got %T", composite.Expressions[0])
+		return
+	}
 
-    if expression.Column != "age" {
-        t.Errorf("Expected Column 'age', got '%s'", expression.Column)
-    }
-    if expression.Operator != lexer.GTE.Value {
-        t.Errorf("Expected Operator 'gte', got '%s'", expression.Operator)
-    }
-    if expression.Value != "18" {
-        t.Errorf("Expected Value '18', got '%v'", expression.Value)
-    }
+	if expression.Column != "age" {
+		t.Errorf("Expected Column 'age', got '%s'", expression.Column)
+	}
+	if expression.Operator != lexer.GTE.Value {
+		t.Errorf("Expected Operator 'gte', got '%s'", expression.Operator)
+	}
+	if expression.Value != "18" {
+		t.Errorf("Expected Value '18', got '%v'", expression.Value)
+	}
 }
 
-
 func TestOrSpeed(t *testing.T) {
-    input := "or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18)"
-    
-    start := time.Now()
+	input := "or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18),or(age:gte:18)"
 
-    lexer := lexer.New(input)
-    parser := parser.NewParser(lexer)
-    
-    parse := parser.Parse()
+	start := time.Now()
 
-    j, _ := json.Marshal(parse)
+	lex := lexer.New(input)
+	parse := parser.NewParser(lex)
 
-    fmt.Printf("%v",string(j))
+	result := parse.Parse()
 
+	for _, expr := range parse.Errors() {
+		t.Errorf("Parsing error: %v\n", expr)
+	}
 
-    if len(parser.Errors()) > 0 {
-        t.Error("Bad syntax")
-    }
+	type PostgresBuilder struct {
+	}
+	for _, res := range result {
+		expr, ok := res.(*parser.CompositeExpression)
 
-    fmt.Printf("Executed time: %d", time.Since(start).Milliseconds())
+		if !ok {
+			t.Errorf("Expected *parser.CompositeExpression, got %T", result)
+		}
+
+		if expr.Logical == lexer.OR.Value {
+
+		}
+	}
+
+	j, _ := json.Marshal(parse)
+
+	fmt.Printf("%v", string(j))
+
+	fmt.Printf("Executed time: %d", time.Since(start).Milliseconds())
 }
